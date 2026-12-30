@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jacquard BD — জ্যাকার্ড গাইড</title>
+<meta name="description" content="Offline bilingual EN/বাংলা guide to jacquard for Bangladesh: the weaving method and punched cards, damask/brocade/matelassé family, jacquard knit caution, types, fabric estimator, identify checker, punched-card calculator, purchase log and quiz.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+  <h1>🕳️ <span data-i18n="title">Jacquard BD</span></h1>
+  <p data-i18n="tagline">Pattern woven in, thread by thread — jacquard types, tools and buying checks for Bangladesh. Fully offline.</p>
+  <button id="langToggle" type="button">বাংলা</button>
+</header>
+<nav id="tabs" role="tablist">
+  <button data-tab="guide" class="active" type="button">Guide</button>
+  <button data-tab="types" type="button">Types</button>
+  <button data-tab="tools" type="button">Tools</button>
+  <button data-tab="log" type="button">Log</button>
+  <button data-tab="quiz" type="button">Quiz</button>
+</nav>
+<main>
+  <section id="tab-guide"><div id="facts" class="grid"></div></section>
+  <section id="tab-types" hidden>
+    <div class="row">
+      <input id="typeSearch" type="search" placeholder="Search types…" aria-label="Search types">
+      <select id="categoryFilter" aria-label="Category filter">
+        <option value="all">All categories</option><option value="classic">Classic woven</option>
+        <option value="textured">Textured</option><option value="everyday">Everyday</option>
+        <option value="contrast">Contrast (not woven)</option>
+      </select>
+    </div>
+    <p class="note" data-i18n="gsmNote">GSM bands are typical published ranges (estimates) — mills vary widely; ask for the spec of the exact bolt. Tap ☆ to favourite a type.</p>
+    <div id="types" class="grid"></div>
+    <p id="typesEmpty" class="empty" hidden>No types match.</p>
+  </section>
+  <section id="tab-tools" hidden>
+    <div class="card">
+      <h2 data-i18n="needTitle">Fabric needed estimator</h2>
+      <label><span data-i18n="garment">Garment</span> <select id="garment"></select></label>
+      <label><span data-i18n="width">Fabric width (inches)</span> <input id="widthIn" type="number" value="58" min="20" max="120"></label>
+      <label><span data-i18n="layers">Layers</span> <input id="layers" type="number" value="1" min="1" max="6" step="1"></label>
+      <label><span data-i18n="waste">Cutting waste %</span> <input id="waste" type="number" value="10" min="0" max="50"></label>
+      <label><span data-i18n="repeat">Pattern repeat (cm, for motif matching)</span> <input id="repeatCm" type="number" value="0" min="0" max="100"></label>
+      <label><span data-i18n="price">Your price per metre (৳, optional)</span> <input id="price" type="number" min="0" placeholder="0"></label>
+      <button id="calcNeed" type="button" data-i18n="calc">Calculate</button>
+      <p id="needOut" class="out" aria-live="polite"></p>
+      <p class="note" data-i18n="needNote">Planning estimate at 58-inch width, scaled by your width/layers/waste, plus one repeat length per layer. Confirm with your tailor.</p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="identifyTitle">Woven jacquard, print, embroidery, knit or dobby?</h2>
+      <label><span data-i18n="qWoven">Is the pattern part of the yarn structure (visible in the back)?</span>
+        <select id="signWoven"><option value="">—</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+      <label><span data-i18n="qPrinted">Does the design sit on the surface as colour, with a pale/plain back?</span>
+        <select id="signPrinted"><option value="">—</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+      <label><span data-i18n="qStitched">Is the design stitched on top of finished cloth?</span>
+        <select id="signStitched"><option value="">—</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+      <label><span data-i18n="qKnit">Does the cloth stretch, with looped knit structure?</span>
+        <select id="signKnit"><option value="">—</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+      <label><span data-i18n="qSmall">Is it a small geometric repeat only?</span>
+        <select id="signSmall"><option value="">—</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+      <button id="calcIdentify" type="button" data-i18n="identify">Identify</button>
+      <p id="identifyOut" class="out" aria-live="polite"></p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="weightTitle">Piece weight</h2>
+      <label><span data-i18n="len">Length (m)</span> <input id="lenM" type="number" min="0" placeholder="3"></label>
+      <label><span data-i18n="wid">Width (m)</span> <input id="widM" type="number" min="0" placeholder="1.47"></label>
+      <label>GSM <input id="wGsm" type="number" min="0" placeholder="220"></label>
+      <button id="calcWeight" type="button" data-i18n="calc">Calculate</button>
+      <p id="weightOut" class="out" aria-live="polite"></p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="cardsTitle">Punched cards per repeat (historical looms)</h2>
+      <label><span data-i18n="repeatHeight">Pattern repeat height (cm)</span> <input id="cardRepeatCm" type="number" min="0" placeholder="10"></label>
+      <label><span data-i18n="picks">Weft picks per cm</span> <input id="picksPerCm" type="number" min="0" placeholder="20"></label>
+      <button id="calcCards" type="button" data-i18n="calc">Calculate</button>
+      <p id="cardsOut" class="out" aria-live="polite"></p>
+      <p class="note" data-i18n="cardsNote">Historical card looms only: one card per pick, so cards per repeat = repeat height × picks per cm. Modern electronic jacquard heads read digital files instead.</p>
+    </div>
+  </section>
+  <section id="tab-log" hidden>
+    <div class="card">
+      <h2 data-i18n="logTitle">Purchase log (this device only)</h2>
+      <label><span data-i18n="date">Date</span> <input id="logDate" type="date"></label>
+      <label><span data-i18n="item">Item</span> <input id="logItem" type="text" placeholder="Navy polyester jacquard"></label>
+      <label><span data-i18n="metres">Metres</span> <input id="logMetres" type="number" min="0" step="0.1"></label>
+      <label><span data-i18n="totalPrice">Total price ৳ (optional)</span> <input id="logPrice" type="number" min="0"></label>
+      <button id="logAdd" type="button" data-i18n="add">Add</button>
+      <p id="logError" class="error" aria-live="polite"></p>
+      <ul id="logList"></ul>
+      <p id="logEmpty" class="empty">No purchases logged yet.</p>
+      <p id="logTotals" class="out" aria-live="polite"></p>
+      <div class="row">
+        <button id="logExport" type="button">Export JSON</button>
+        <label class="fileBtn">Import JSON <input id="logImport" type="file" accept="application/json" hidden></label>
+        <button id="logErase" type="button">Erase all</button>
+      </div>
+    </div>
+  </section>
+  <section id="tab-quiz" hidden>
+    <div class="card">
+      <h2 data-i18n="quizTitle">Quiz</h2>
+      <p id="quizBest" class="note"></p>
+      <div id="quizBox"></div>
+      <button id="quizSubmit" type="button" data-i18n="submit">Submit answers</button>
+      <p id="quizOut" class="out" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+<footer><p data-i18n="footer">Jacquard BD · Muse Project Factory run #797 · No network requests; log stays in your browser.</p></footer>
+<script src="js/core.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
